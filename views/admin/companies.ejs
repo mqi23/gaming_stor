@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Platforms | Admin Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+    <header class="w-full bg-slate-900 border-b border-slate-800 px-6 py-4 flex justify-between items-center sticky top-0 z-40">
+        <div class="flex items-center gap-4">
+            <a href="/admin/dashboard" class="text-sm text-purple-400 hover:underline">← Back to Dashboard</a>
+            <h1 class="text-xl font-black tracking-wider text-purple-500">PLATFORM MANAGEMENT</h1>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-10">
+        
+        <% if (errorMessage && errorMessage.length > 0) { %>
+            <div class="bg-red-500/20 border border-red-500 text-red-300 p-4 rounded-xl text-sm mb-6 text-center font-bold">
+                <%= errorMessage %>
+            </div>
+        <% } %>
+        <% if (successMessage && successMessage.length > 0) { %>
+            <div class="bg-green-500/20 border border-green-500 text-green-300 p-4 rounded-xl text-sm mb-6 text-center font-bold">
+                <%= successMessage %>
+            </div>
+        <% } %>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-2xl h-fit">
+                <h2 class="text-lg font-black text-white mb-1">Create New Platform</h2>
+                <p class="text-slate-400 text-xs mb-6">Add a gaming system or company to the store database.</p>
+                
+                <form action="/admin/companies/add" method="POST" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Platform Name</label>
+                        <input type="text" name="companyName" required placeholder="e.g., Epic Games" 
+                               class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-purple-500 transition text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Logo Link / URL (Optional)</label>
+                        <input type="text" name="logoUrl" placeholder="Leave empty for default logo" 
+                               class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-purple-500 transition font-mono text-sm">
+                    </div>
+
+                    <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white p-3 rounded-xl font-bold text-sm transition shadow-lg shadow-purple-600/10">
+                        ⚡ Create Platform
+                    </button>
+                </form>
+            </div>
+
+            <div class="md:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+                <div class="p-4 bg-slate-800/30 border-b border-slate-800">
+                    <h3 class="font-bold text-white text-sm">Active Systems in Database</h3>
+                </div>
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-800/50 text-slate-400 text-xs font-bold uppercase border-b border-slate-800">
+                            <th class="p-4">Platform ID</th>
+                            <th class="p-4">Official Name</th>
+                            <th class="p-4">Generated Slug</th>
+                            <th class="p-4 text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/60 text-sm font-mono">
+                        <% if (companies && companies.length > 0) { %>
+                            <% companies.forEach(company => { %>
+                                <tr class="hover:bg-slate-800/20 transition">
+                                    <td class="p-4 text-slate-500 font-bold">#<%= company.id %></td>
+                                    <td class="p-4 font-sans font-bold text-white"><%= company.name %></td>
+                                    <td class="p-4 text-purple-400 font-semibold"><%= company.slug %></td>
+                                    <td class="p-4 text-center font-sans">
+                                        <form action="/admin/companies/delete/<%= company.id %>" method="POST" 
+                                              onsubmit="return confirm('Are you sure you want to permanently delete [<%= company.name %>]?');" 
+                                              class="inline-block">
+                                            <button type="submit" class="bg-red-600/10 border border-red-500/30 text-red-400 hover:bg-red-600 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition duration-200 shadow-md">
+                                                🗑️ Delete
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="4" class="p-8 text-center text-slate-500 italic font-bold">
+                                    No platforms found in the database.
+                                </td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

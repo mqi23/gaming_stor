@@ -1,0 +1,31 @@
+/* تخصيص شريط التمرير باللون البنفسجي الكيمري */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+    background: #7c3aed;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #6d28d9;
+}
+
+/* تأثير الزجاج الضبابي الفخم للسايد بار والهيدر المتحرك */
+.glass-effect {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* حركة التلاشي الناعمة للصور بداخل السلايدر */
+.fade-anim {
+    animation: fadeEffect 0.6s ease-in-out;
+}
+@keyframes fadeEffect {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}

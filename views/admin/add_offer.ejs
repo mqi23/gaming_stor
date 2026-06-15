@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Offer | Admin Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+    <header class="w-full bg-slate-900 border-b border-slate-800 px-6 py-4 flex justify-between items-center sticky top-0 z-40">
+        <div class="flex items-center gap-4">
+            <a href="/admin/dashboard" class="text-sm text-purple-400 hover:underline">← Back to Dashboard</a>
+            <h1 class="text-xl font-black tracking-wider text-purple-500">OFFER CREATOR SYSTEM</h1>
+            <a href="/admin/offers" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg text-xs font-bold transition">
+        ⚙️ Setting Offers
+    </a>
+        </div>
+    </header>
+
+    <main class="max-w-2xl mx-auto px-4 py-10">
+        
+        <% if (errorMessage && errorMessage.length > 0) { %>
+            <div class="bg-red-500/20 border border-red-500 text-red-300 p-4 rounded-xl text-sm mb-6 text-center font-bold">
+                <%= errorMessage %>
+            </div>
+        <% } %>
+        <% if (successMessage && successMessage.length > 0) { %>
+            <div class="bg-green-500/20 border border-green-500 text-green-300 p-4 rounded-xl text-sm mb-6 text-center font-bold">
+                <%= successMessage %>
+            </div>
+        <% } %>
+
+        <div class="mb-8 text-center">
+            <h2 class="text-3xl font-black text-white">Publish New Gaming Offer</h2>
+            <p class="text-slate-400 text-sm mt-1">Create digital services, serial-keys batches, or game cards for gamers store.</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl shadow-2xl">
+            <form action="/admin/offers/add" method="POST" class="space-y-6">
+                
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Target Platform / Company</label>
+                    <select name="companyId" required 
+                            class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 focus:outline-none focus:border-purple-500 transition">
+                        <option value="" disabled selected>-- Choose Platform (e.g., PlayStation, Steam) --</option>
+                        <% if (companies && companies.length > 0) { %>
+                            <% companies.forEach(company => { %>
+                                <option value="<%= company.id %>"><%= company.name %></option>
+                            <% }) %>
+                        <% } %>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Offer Title</label>
+                    <input type="text" name="title" required placeholder="e.g., PlayStation Plus 12 Months Essential" 
+                           class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-purple-500 transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Description / Specifications</label>
+                    <textarea name="description" rows="4" placeholder="Describe the details, regions, or notes about this product..." 
+                              class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-purple-500 transition"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Store Price ($)</label>
+                        <input type="number" step="0.01" name="price" required placeholder="e.g., 59.99" 
+                               class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-purple-500 transition font-mono">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Product Delivery Type</label>
+                        <select name="offerType" required 
+                                class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 focus:outline-none focus:border-purple-500 transition">
+                            <option value="service">Service (Manual or Account Activation)</option>
+                            <option value="code">Code (Instant Serial Key Delivery)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Product Image Link (URL)</label>
+                    <input type="text" name="imageUrl" placeholder="Leave empty for default image or paste web link" 
+                           class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-purple-500 transition font-mono">
+                </div>
+
+                <div class="flex items-center justify-between p-4 bg-slate-950 border border-slate-800 rounded-xl">
+                    <div>
+                        <span class="block text-sm font-bold text-white">Featured Offer (Main Slider)</span>
+                        <span class="text-[11px] text-slate-500">Enable this to display this product inside the home page main slider.</span>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" name="isFeatured" class="sr-only peer">
+                        <div class="w-11 h-6 bg-slate-800 border border-slate-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-slate-400 after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600 peer-checked:after:bg-white"></div>
+                    </label>
+                </div>
+
+                <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white p-4 rounded-xl font-black tracking-wide transition shadow-lg shadow-purple-600/20 pt-4">
+                    🚀 Inject and Publish Offer
+                </button>
+
+            </form>
+        </div>
+    </main>
+   
+</body>
+</html>

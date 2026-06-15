@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inject Keys | Admin Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+    <header class="w-full bg-slate-900 border-b border-slate-800 px-6 py-4 flex justify-between items-center sticky top-0 z-40">
+        <div class="flex items-center gap-4">
+            <a href="/admin/dashboard" class="text-sm text-purple-400 hover:underline">← Back to Dashboard</a>
+            <h1 class="text-xl font-black tracking-wider text-purple-500">KEY INJECTOR SYSTEM</h1>
+        </div>
+    </header>
+
+    <main class="max-w-2xl mx-auto px-4 py-12">
+        
+        <% if (errorMessage && errorMessage.length > 0) { %>
+            <div class="bg-red-500/20 border border-red-500 text-red-300 p-4 rounded-xl text-sm mb-6 text-center font-bold">
+                <%= errorMessage %>
+            </div>
+        <% } %>
+        <% if (successMessage && successMessage.length > 0) { %>
+            <div class="bg-green-500/20 border border-green-500 text-green-300 p-4 rounded-xl text-sm mb-6 text-center font-bold">
+                <%= successMessage %>
+            </div>
+        <% } %>
+
+        <div class="mb-8 text-center">
+            <h2 class="text-3xl font-black text-white">Generate Serial Coupons</h2>
+            <p class="text-slate-400 text-sm mt-1">Create legal, time-restricted financial serial codes for wallet injections.</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl shadow-2xl">
+            <form action="/admin/inject-keys" method="POST" class="space-y-6">
+                
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Unique Serial Code</label>
+                    <input type="text" name="keyCode" required placeholder="e.g., FIFA26-REDEEM-X92" 
+                           class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-purple-500 transition font-mono uppercase">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Wallet Reward Amount ($)</label>
+                    <input type="number" step="0.01" name="amount" required placeholder="e.g., 50.00" 
+                           class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-purple-500 transition font-mono">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Expiration Date & Time</label>
+                    <input type="datetime-local" name="endDate" required 
+                           class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-purple-500 transition font-mono text-slate-300">
+                    <p class="text-[11px] text-slate-500 mt-1.5">Once this date arrives, the system automatically marks the coupon as expired.</p>
+                </div>
+
+                <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white p-4 rounded-xl font-black tracking-wide transition shadow-lg shadow-purple-600/20 pt-4">
+                    ⚡ Inject Into Database
+                </button>
+
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>

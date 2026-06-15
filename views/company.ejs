@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Category | Gamer Zone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+    <%- include('partials/header') %>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <div class="border-b border-slate-800 pb-4 mb-8">
+            <h2 class="text-3xl font-black text-white uppercase tracking-wide">
+                Category: <span class="text-purple-500"><%= slug %></span>
+            </h2>
+            <p class="text-slate-400 text-sm mt-1">Browse the best digital cards and offers available for instant delivery.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <% if (offers && offers.length > 0) { %>
+                <% offers.forEach(offer => { %>
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-purple-500 transition duration-300 shadow-xl flex flex-col justify-between">
+                        <img src="<%= offer.image_url || 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=600&auto=format&fit=crop' %>" class="w-full h-48 object-cover" alt="<%= offer.title %>">
+                        
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2"><%= offer.title %></h3>
+                                <p class="text-slate-400 text-sm leading-relaxed mb-4"><%= offer.description %></p>
+                            </div>
+                            
+                            <div class="flex justify-between items-center border-t border-slate-800 pt-4 mt-auto">
+                                <span class="text-xl font-black text-emerald-400">$<%= Number(offer.price).toFixed(2) %></span>
+                                
+                                <a href="/store/buy/<%= offer.id %>" class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-4 py-2 rounded-xl text-sm transition text-center">
+                                    Buy Now 🛒
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div class="col-span-1 sm:col-span-2 lg:col-span-3 p-12 text-center bg-slate-900 border border-slate-800 rounded-2xl">
+                    <p class="text-slate-500 italic font-bold text-lg">No active offers available for this platform right now.</p>
+                </div>
+            <% } %>
+
+        </div>
+    </main>
+
+    <script src="/js/slider.js"></script>
+</body>
+</html>

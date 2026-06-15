@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Gamer Zone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+    <header class="w-full bg-slate-900 border-b border-slate-800 px-6 py-4 flex justify-between items-center sticky top-0 z-40">
+        <h1 class="text-xl font-black tracking-wider text-purple-500">GAMER ZONE <span class="text-xs bg-purple-500/10 text-purple-400 px-2 py-1 rounded border border-purple-500/20 ml-2">ADMIN PANEL</span></h1>
+        <div class="flex items-center gap-4">
+            <span class="text-sm text-slate-400">Welcome, Master</span>
+            <a href="/logout" class="text-xs bg-red-600/20 border border-red-500 text-red-400 px-3 py-1.5 rounded-lg hover:bg-red-600 hover:text-white transition font-bold">Logout</a>
+        </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto px-4 py-10">
+        
+        <div class="mb-10">
+            <h2 class="text-3xl font-black text-white">System Overview</h2>
+            <p class="text-slate-400 text-sm mt-1">Real-time statistics and control center for your digital empire.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
+            
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl flex items-center justify-between">
+                <div>
+                    <p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Total Gamers</p>
+                    <h3 class="text-3xl font-black text-white mt-2"><%= stats.users %></h3>
+                </div>
+                <div class="p-3 bg-purple-600/10 border border-purple-500/20 text-purple-400 rounded-xl">👥</div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl flex items-center justify-between">
+                <div>
+                    <p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Active Offers</p>
+                    <h3 class="text-3xl font-black text-cyan-400 mt-2"><%= stats.offers %></h3>
+                </div>
+                <div class="p-3 bg-cyan-600/10 border border-cyan-500/20 text-cyan-400 rounded-xl">🛍️</div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl flex items-center justify-between">
+                <div>
+                    <p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Total Sales</p>
+                    <h3 class="text-3xl font-black text-emerald-400 mt-2"><%= stats.orders %></h3>
+                </div>
+                <div class="p-3 bg-emerald-600/10 border border-emerald-500/20 text-emerald-400 rounded-xl">📦</div>
+            </div>
+
+        </div>
+
+        <div>
+            <h4 class="text-xl font-bold text-white mb-6">Quick Management Actions</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                <a href="/admin/companies" class="block p-4 bg-slate-900 border border-slate-800 rounded-xl font-bold hover:border-purple-500 text-sm text-slate-300 hover:text-white transition text-center">
+                  🎮 Manage Platforms
+                </a>
+                <a href="/admin/add-offer" class="block p-4 bg-slate-900 border border-slate-800 rounded-xl font-bold hover:border-purple-500 text-sm text-slate-300 hover:text-white transition text-center">
+                  🚀 Add New Offer
+                </a>
+                <a href="/admin/inject-keys" class="block p-4 bg-slate-900 border border-slate-800 rounded-xl font-bold hover:border-purple-500 text-sm text-slate-300 hover:text-white transition text-center">
+                  🔑 Inject Serial Keys
+                </a> 
+                <a href="/admin/users" class="block p-4 bg-slate-900 border border-slate-800 rounded-xl font-bold hover:border-purple-500 text-sm text-slate-300 hover:text-white transition text-center">
+                  👥 Manage Users & Admins
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Zone | Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+    <%- include('partials/header') %>
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <% if (errorMessage && errorMessage.length > 0) { %>
+            <div class="bg-red-500/20 border border-red-500 text-red-400 p-4 rounded-xl text-sm mb-6 text-center font-bold">
+                <%= errorMessage %>
+            </div>
+        <% } %>
+
+        <% if (warningMessage && warningMessage.length > 0) { %>
+            <div class="bg-amber-500/20 border border-amber-500 text-amber-400 p-4 rounded-xl text-sm mb-6 text-center font-bold animate-pulse">
+                <%= warningMessage %>
+            </div>
+        <% } %>
+
+        <% if (successMessage && successMessage.length > 0) { %>
+            <div class="bg-emerald-500/20 border border-emerald-500 text-emerald-400 p-4 rounded-xl text-sm mb-6 text-center font-bold">
+                <%= successMessage %>
+            </div>
+        <% } %>
+        <div class="relative w-full h-[450px] md:h-[500px] rounded-3xl overflow-hidden shadow-2xl border border-slate-800 bg-slate-900 group mb-12">
+            
+            <% 
+                const featuredOffers = offers.filter(o => o.is_featured === 1); 
+                if (featuredOffers.length > 0) { 
+                    featuredOffers.forEach((offer, index) => {
+                        const slideImgSrc = (offer.image_url.startsWith('http://') || offer.image_url.startsWith('https://')) 
+                            ? offer.image_url 
+                            : `/images/${offer.image_url}`;
+            %>
+                <div class="slide fade-anim absolute inset-0 w-full h-full <%= index === 0 ? 'block' : 'hidden' %>">
+                    <img src="<%= slideImgSrc %>" onerror="this.src='https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop'" class="w-full h-full object-cover brightness-[0.35]" alt="<%= offer.title %>">
+                    <div class="absolute bottom-12 left-8 md:left-16 right-8 md:right-16 z-10">
+                        <span class="bg-purple-600 text-xs font-black uppercase px-3 py-1 rounded-full text-white tracking-widest">
+                            🔥 Featured Platform: <%= offer.company_name %>
+                        </span>
+                        <h2 class="text-3xl md:text-5xl font-black mt-2 text-white line-clamp-1"><%= offer.title %></h2>
+                        <div class="flex gap-4 mt-6">
+                            <button onclick="openBuyModal('<%= offer.id %>', '<%= offer.title %>', '<%= offer.price %>', '<%= offer.company_name %>')" class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-extrabold px-8 py-3 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">Pay 🛒</button>
+                            <button class="bg-slate-800/80 border border-slate-700 text-slate-200 hover:bg-slate-700 px-6 py-3 rounded-xl font-bold transition">Details 📄</button>
+                        </div>
+                        <p class="text-slate-400 mt-6 text-sm md:text-base border-t border-slate-800 pt-4 leading-relaxed max-w-2xl line-clamp-2">
+                            <%= offer.description || 'No exclusive description provided for this featured offer.' %>
+                        </p>
+                    </div>
+                </div>
+            <% 
+                    }); 
+                } else { 
+            %>
+                <div class="slide fade-anim absolute inset-0 w-full h-full block">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover brightness-[0.35]" alt="Default Hero">
+                    <div class="absolute bottom-12 left-8 md:left-16 right-8 md:right-16 z-10">
+                        <span class="bg-slate-700 text-xs font-black uppercase px-3 py-1 rounded-full text-white tracking-widest">Welcome to Gamer Zone</span>
+                        <h2 class="text-3xl md:text-5xl font-black mt-2 text-white">Explore the Best Gaming Store</h2>
+                        <p class="text-slate-400 mt-6 text-sm md:text-base border-t border-slate-800 pt-4 leading-relaxed max-w-2xl">
+                            No offers featured in the slider yet.
+                        </p>
+                    </div>
+                </div>
+            <% } %>
+
+            <button id="prevBtn" class="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-slate-900/60 hover:bg-purple-600 border border-slate-700 text-white rounded-full transition-all duration-200 opacity-0 group-hover:opacity-100 z-20">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+            </button>
+            <button id="nextBtn" class="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-slate-900/60 hover:bg-purple-600 border border-slate-700 text-white rounded-full transition-all duration-200 opacity-0 group-hover:opacity-100 z-20">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+            </button>
+        </div>
+        <div class="mb-12">
+            <h2 class="text-2xl font-black text-white mb-6 tracking-wide uppercase border-l-4 border-purple-500 pl-3">🔥 Latest Store Offers</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <% if (offers && offers.length > 0) { %>
+                    <% offers.forEach(offer => { 
+                        const cardImgSrc = (offer.image_url.startsWith('http://') || offer.image_url.startsWith('https://')) 
+                            ? offer.image_url 
+                            : `/images/${offer.image_url}`;
+                    %>
+                        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl hover:border-purple-500/50 transition duration-300 flex flex-col justify-between group/card">
+                            
+                            <div class="relative bg-slate-950 h-48 flex items-center justify-center p-4 overflow-hidden">
+                                <img src="<%= cardImgSrc %>" onerror="this.src='https://placehold.co/300x200/0f172a/6366f1?text=Gaming+Offer'" alt="<%= offer.title %>" class="max-h-full object-contain rounded-xl transform group-hover/card:scale-105 transition duration-300">
+                                <span class="absolute top-3 right-3 bg-purple-600/20 border border-purple-500/30 text-purple-400 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md">
+                                    <%= offer.company_name %>
+                                </span>
+                            </div>
+
+                            <div class="p-5 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="text-base font-bold text-white line-clamp-1 group-hover/card:text-purple-400 transition"><%= offer.title %></h3>
+                                    <p class="text-slate-400 text-xs mt-1.5 line-clamp-2 h-8 leading-relaxed"><%= offer.description || 'No details provided.' %></p>
+                                </div>
+                                
+                                <div class="flex items-center justify-between pt-4 mt-4 border-t border-slate-800/60">
+                                    <div>
+                                        <p class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">Price</p>
+                                        <p class="text-lg font-black text-emerald-400 font-mono">$<%= offer.price.toFixed(2) %></p>
+                                    </div>
+                                    <button onclick="openBuyModal('<%= offer.id %>', '<%= offer.title %>', '<%= offer.price %>', '<%= offer.company_name %>')" 
+                                            class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-lg shadow-purple-600/10">
+                                        Buy Now 🛒
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                    <div class="col-span-full bg-slate-900/40 border border-slate-800/60 p-12 rounded-2xl text-center text-slate-500 font-bold italic">
+                        No offers available in the store right now.
+                    </div>
+                <% } %>
+            </div>
+        </div>
+        </main>
+
+
+    <div id="buyModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden justify-center items-center z-50 p-4">
+        <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl max-w-md w-full shadow-2xl">
+            <span id="buyPlatform" class="bg-purple-600/20 border border-purple-500/30 text-purple-400 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md">PLATFORM</span>
+            <h3 class="text-xl font-black text-white mt-3" id="buyTitle">Product Title</h3>
+            
+            <div class="flex justify-between items-center my-4 bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                <span class="text-xs text-slate-500 font-bold uppercase">Total Price:</span>
+                <span class="text-xl font-black text-emerald-400 font-mono" id="buyPrice">$0.00</span>
+            </div>
+
+            <form action="/redeem-key" method="POST" class="space-y-4">
+                <input type="hidden" name="offerId" id="buyOfferId">
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Have a gifted coupon? Add it here to inject balance:</label>
+                    <input type="text" name="serialKey" placeholder="Paste coupon here..." required
+                           class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-700 focus:outline-none focus:border-purple-500 transition font-mono uppercase tracking-wider">
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="submit" class="flex-1 bg-purple-600 hover:bg-purple-700 text-white p-3.5 rounded-xl font-black tracking-wide text-xs transition shadow-lg shadow-purple-600/20">
+                        Apply Coupon & Buy ⚡
+                    </button>
+                    <button type="button" onclick="closeBuyModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-5 rounded-xl font-bold text-xs transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        // 🚀 تحديث الدالة لتستقبل الـ ID الخاص بالمنتج وتضعه داخل الفورم
+        function openBuyModal(id, title, price, platform) {
+            document.getElementById('buyOfferId').value = id;
+            document.getElementById('buyTitle').innerText = title;
+            document.getElementById('buyPrice').innerText = '$' + parseFloat(price).toFixed(2);
+            document.getElementById('buyPlatform').innerText = platform;
+            
+            const modal = document.getElementById('buyModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBuyModal() {
+            const modal = document.getElementById('buyModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+    </script>
+
+    <script src="/js/slider.js"></script>
+    </body>
+</html>
